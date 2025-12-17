@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rain Tomorrow Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+        }
+
+        .container {
+            width: 420px;
+            margin: 60px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-size: 14px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🌦️ Rain Tomorrow Prediction</h2>
+
+        <form action="/predict" method="post">
+            <label>Min Temperature (°C)</label>
+            <input type="number" step="0.1" name="MinTemp" required>
+
+            <label>Max Temperature (°C)</label>
+            <input type="number" step="0.1" name="MaxTemp" required>
+
+            <label>Rainfall (mm)</label>
+            <input type="number" step="0.1" name="Rainfall" required>
+
+            <label>Humidity 9AM (%)</label>
+            <input type="number" step="1" name="Humidity9am" required>
+
+            <label>Humidity 3PM (%)</label>
+            <input type="number" step="1" name="Humidity3pm" required>
+
+            <label>Pressure 9AM (hPa)</label>
+            <input type="number" step="0.1" name="Pressure9am" required>
+
+            <label>Pressure 3PM (hPa)</label>
+            <input type="number" step="0.1" name="Pressure3pm" required>
+
+            <label>Temperature 9AM (°C)</label>
+            <input type="number" step="0.1" name="Temp9am" required>
+
+            <label>Temperature 3PM (°C)</label>
+            <input type="number" step="0.1" name="Temp3pm" required>
+
+            <label>Month (1–12)</label>
+            <input type="number" min="1" max="12" name="Month" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
